@@ -331,7 +331,8 @@ class TrinaGridColumnIcon extends StatelessWidget {
 
     switch (sort) {
       case TrinaColumnSort.ascending:
-        iconWidget = ascendingIcon ??
+        iconWidget =
+            ascendingIcon ??
             Transform.rotate(
               angle: 90 * pi / 90,
               child: const Icon(Icons.sort, color: Colors.green),
@@ -339,8 +340,8 @@ class TrinaGridColumnIcon extends StatelessWidget {
         sortColor = Colors.green;
         break;
       case TrinaColumnSort.descending:
-        iconWidget = descendingIcon ??
-            const Icon(Icons.sort, color: Colors.red);
+        iconWidget =
+            descendingIcon ?? const Icon(Icons.sort, color: Colors.red);
         sortColor = Colors.red;
         break;
       default:
@@ -411,16 +412,14 @@ class _DraggableWidget extends StatelessWidget {
           translation: const Offset(-0.5, -0.5),
           child: TrinaShadowContainer(
             alignment: column.titleTextAlign.alignmentValue,
-            width: TrinaGridSettings.minColumnWidth,
+            width: column.width,
             height: stateManager.columnHeight,
             backgroundColor:
                 stateManager.configuration.style.gridBackgroundColor,
             borderColor: stateManager.configuration.style.gridBorderColor,
             child: Text(
               column.title,
-              style: stateManager.configuration.style.columnTextStyle.copyWith(
-                fontSize: 12,
-              ),
+              style: stateManager.configuration.style.columnTextStyle,
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
               softWrap: false,
@@ -693,26 +692,65 @@ class _ColumnDragTarget extends StatelessWidget {
     required this.height,
   });
 
+  /// Moves the dragged column here as soon as the pointer is inside the space
+  /// the column takes after the move. Waiting for that keeps a narrow column
+  /// from swapping back and forth with a wider one under a still pointer.
+  ///
+  /// [laidOutIndex] is the position this column was built at. Several pointer
+  /// events can arrive before the next frame, so after a move the header on
+  /// screen is still in the old order and must not be measured again.
+  void _moveWhenReached(
+    BuildContext context,
+    DragTargetDetails<TrinaColumn> details,
+    int? laidOutIndex,
+  ) {
+    final dragged = details.data;
+    final draggedIndex = stateManager.columnIndex(dragged);
+    final index = stateManager.columnIndex(column);
+    final box = context.findRenderObject();
+
+    if (dragged.key == column.key ||
+        draggedIndex == null ||
+        index == null ||
+        index != laidOutIndex ||
+        box is! RenderBox) {
+      return;
+    }
+
+    final pointerX = box.globalToLocal(details.offset).dx;
+    final landsAtRight = (draggedIndex < index) == stateManager.isLTR;
+    final reached = landsAtRight
+        ? pointerX >= box.size.width - dragged.width
+        : pointerX <= dragged.width;
+
+    if (reached) {
+      stateManager.moveColumn(column: dragged, targetColumn: column);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final laidOutIndex = stateManager.columnIndex(column);
+
     return DragTarget<TrinaColumn>(
-      onWillAcceptWithDetails: (columnToDrag) {
-        return columnToDrag.data.key != column.key &&
-            !stateManager.limitMoveColumn(
-              column: columnToDrag.data,
-              targetColumn: column,
-            );
-      },
-      onAcceptWithDetails: (columnToMove) {
-        if (columnToMove.data.key != column.key) {
-          stateManager.moveColumn(
-            column: columnToMove.data,
-            targetColumn: column,
-          );
+      onWillAcceptWithDetails: (details) {
+        if (details.data.key == column.key) {
+          return true;
         }
+        if (stateManager.limitMoveColumn(
+          column: details.data,
+          targetColumn: column,
+        )) {
+          return false;
+        }
+        _moveWhenReached(context, details, laidOutIndex);
+        return true;
       },
+      onMove: (details) => _moveWhenReached(context, details, laidOutIndex),
       builder: (context, candidate, rejectedData) {
-        final bool hasDragTarget = candidate.isNotEmpty;
+        final bool hasDragTarget = candidate.any(
+          (dragged) => dragged?.key == column.key,
+        );
 
         final style = stateManager.style;
 

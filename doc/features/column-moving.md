@@ -15,9 +15,11 @@ The most intuitive way to move columns is through the user interface:
 1. Hover over the column header you want to move
 2. Click and hold the column header
 3. Drag the column to the desired position
-4. Release the mouse button to drop the column in its new position
+4. Release the mouse button to keep the column in its new position
 
-As you drag a column, a visual indicator will show where the column will be placed when you release the mouse button.
+The header follows the pointer at the column's own width, and the other columns make room as you drag, so the grid always shows the order you get when you release the mouse button. The place the column takes is highlighted with `TrinaGridStyleConfig.dragTargetColumnColor`.
+
+Because the columns move while you drag, `onColumnsMoved` is called for every position the column passes through, not once on release.
 
 ### Using the State Manager (Programmatic)
 

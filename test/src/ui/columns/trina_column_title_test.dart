@@ -409,6 +409,60 @@ void main() {
       },
     );
     testWidgets(
+      'When dragging over another column, columns should be moved before the drop.',
+      (tester) async {
+        await buildGrid(tester, columns: columns, rows: rows);
+
+        final gesture = await tester.startGesture(
+          tester.getCenter(find.text('col1')),
+        );
+        await gesture.moveBy(const Offset(125, 0));
+        await gesture.moveBy(const Offset(125, 0));
+        await tester.pump();
+
+        expect(stateManager.columns.map((e) => e.field).toList(), [
+          'col2',
+          'col1',
+        ]);
+
+        await gesture.up();
+        await tester.pumpAndSettle();
+      },
+    );
+    testWidgets(
+      'When a narrow column is dragged over a wider one, '
+      'columns should be moved only once the pointer reaches its new place.',
+      (tester) async {
+        columns[0].width = 100;
+        columns[1].width = 300;
+        await buildGrid(tester, columns: columns, rows: rows);
+
+        List<String> fields() =>
+            stateManager.columns.map((e) => e.field).toList();
+
+        final gesture = await tester.startGesture(const Offset(50, 20));
+        await gesture.moveTo(const Offset(150, 20));
+        await gesture.moveTo(const Offset(250, 20));
+        await tester.pump();
+
+        expect(fields(), ['col1', 'col2']);
+
+        await gesture.moveTo(const Offset(350, 20));
+        await tester.pump();
+
+        expect(fields(), ['col2', 'col1']);
+
+        await gesture.moveTo(const Offset(340, 20));
+        await gesture.moveTo(const Offset(330, 20));
+        await tester.pump();
+
+        expect(fields(), ['col2', 'col1']);
+
+        await gesture.up();
+        await tester.pumpAndSettle();
+      },
+    );
+    testWidgets(
       'When dragging and dropping to the same column, moveColumn should not be called.',
       (tester) async {
         await buildGrid(tester, columns: columns, rows: rows);
@@ -674,9 +728,7 @@ void main() {
         // Manually drive the gesture so we can inspect the widget tree
         // mid-drag. Releasing the pointer would tear down any Draggable
         // feedback before we could observe it.
-        final gesture = await tester.startGesture(
-          tester.getCenter(iconFinder),
-        );
+        final gesture = await tester.startGesture(tester.getCenter(iconFinder));
         // kTouchSlop is 18 px; move well past it so any pan recognizer
         // (including the parent Draggable) would have claimed by now.
         for (var i = 0; i < 20; i++) {
