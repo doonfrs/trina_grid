@@ -169,13 +169,6 @@ class TrinaColumnTitleState extends TrinaStateWithChange<TrinaColumnTitle> {
     }
 
     if (widget.column.enableColumnDrag) {
-      // NOTE: The order is important; `Draggable` wraps `DragTarget`
-      title = _ColumnDragTarget(
-        column: widget.column,
-        stateManager: stateManager,
-        height: widget.height,
-        child: title,
-      );
       title = _DraggableWidget(
         stateManager: stateManager,
         column: widget.column,
@@ -183,21 +176,32 @@ class TrinaColumnTitleState extends TrinaStateWithChange<TrinaColumnTitle> {
       );
     }
 
-    if (isCustom) {
-      return title;
+    if (!isCustom) {
+      title = Stack(
+        children: [
+          Positioned(left: 0, right: 0, child: title),
+          if (showContextIcon)
+            Positioned.directional(
+              textDirection: stateManager.textDirection,
+              end: -3,
+              child: contextMenuIcon,
+            ),
+        ],
+      );
     }
 
-    return Stack(
-      children: [
-        Positioned(left: 0, right: 0, child: title),
-        if (showContextIcon)
-          Positioned.directional(
-            textDirection: stateManager.textDirection,
-            end: -3,
-            child: contextMenuIcon,
-          ),
-      ],
-    );
+    if (widget.column.enableColumnDrag) {
+      // The drop target covers the whole header, context icon included, so a
+      // drag passing over the icon stays on this column.
+      title = _ColumnDragTarget(
+        column: widget.column,
+        stateManager: stateManager,
+        height: widget.height,
+        child: title,
+      );
+    }
+
+    return title;
   }
 
   Widget _buildContextMenuIcon(TrinaGridStyleConfig style) {
@@ -407,25 +411,13 @@ class _DraggableWidget extends StatelessWidget {
       onPointerUp: _handleOnPointerUp,
       child: Draggable<TrinaColumn>(
         data: column,
-        // The feedback covers the header and stays in the header row, so the
-        // header itself appears to slide to its new place.
+        // Nothing is lifted above the grid. The column stays in its row and
+        // glides to its new place; the empty feedback only carries the drag,
+        // locked to the header row so the reorder goes on when the pointer
+        // leaves it.
         axis: Axis.horizontal,
-        feedback: TrinaShadowContainer(
-          alignment: column.titleTextAlign.alignmentValue,
-          width: column.width,
-          height: stateManager.columnHeight,
-          padding:
-              column.titlePadding ??
-              stateManager.configuration.style.defaultColumnTitlePadding,
-          backgroundColor: stateManager.configuration.style.gridBackgroundColor,
-          borderColor: stateManager.configuration.style.gridBorderColor,
-          child: Text(
-            column.title,
-            style: stateManager.configuration.style.columnTextStyle,
-            overflow: TextOverflow.ellipsis,
-            maxLines: 1,
-            softWrap: false,
-          ),
+        feedback: const SizedBox.shrink(
+          key: ValueKey('ColumnTitleDragFeedback'),
         ),
         child: child,
       ),
@@ -693,8 +685,8 @@ class _ColumnDragTarget extends StatelessWidget {
     required this.height,
   });
 
-  /// Moves the dragged column here as soon as the middle of the dragged header
-  /// passes the middle of this column. After the move this column sits on the
+  /// Moves the dragged column here as soon as its middle, carried along with
+  /// the pointer from where the drag started, passes the middle of this column. After the move this column sits on the
   /// other side of that point, so the two do not swap back and forth.
   ///
   /// [laidOutIndex] is the position this column was built at. Several pointer

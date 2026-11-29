@@ -13,6 +13,18 @@ void main() {
     'ColumnTitleSortableGesture',
   );
 
+  final columnDragFeedbackFinder = find.byKey(
+    const ValueKey<String>('ColumnTitleDragFeedback'),
+  );
+
+  Finder heldColumnMarkFinder() => find.byWidgetPredicate(
+    (widget) =>
+        widget is DecoratedBox &&
+        widget.decoration is BoxDecoration &&
+        (widget.decoration as BoxDecoration).color ==
+            stateManager.style.dragTargetColumnColor,
+  );
+
   final columnTitleDraggableFinder = find.byType(
     TestHelperUtil.typeOf<Draggable<TrinaColumn>>(),
   );
@@ -490,21 +502,64 @@ void main() {
       expect(tester.hasRunningAnimations, isFalse);
     });
     testWidgets(
-      'When dragging a column, the feedback should cover the header and stay in the header row.',
+      'When dragging a column, nothing should be lifted above the grid.',
       (tester) async {
         await buildGrid(tester, columns: columns, rows: rows);
 
-        final header = tester.getRect(columnTitleDraggableFinder.first);
-
-        final gesture = await tester.startGesture(header.center);
+        final gesture = await tester.startGesture(
+          tester.getCenter(find.text('col1')),
+        );
         await gesture.moveBy(const Offset(30, 0));
-        await gesture.moveBy(const Offset(30, 40));
+        await gesture.moveBy(const Offset(30, 0));
         await tester.pump();
 
-        expect(
-          tester.getRect(find.byType(TrinaShadowContainer)),
-          header.shift(const Offset(60, 0)),
+        expect(tester.getSize(columnDragFeedbackFinder), Size.zero);
+        expect(find.text('col1'), findsOneWidget);
+        expect(heldColumnMarkFinder(), findsOneWidget);
+
+        await gesture.up();
+        await tester.pumpAndSettle();
+      },
+    );
+    testWidgets(
+      'When the pointer passes over the context menu icon during a drag, '
+      'the dragged column should stay marked.',
+      (tester) async {
+        await buildGrid(tester, columns: columns, rows: rows);
+
+        final gesture = await tester.startGesture(
+          tester.getCenter(find.text('col1')),
         );
+        await gesture.moveBy(const Offset(30, 0));
+        await gesture.moveTo(
+          tester.getCenter(find.byType(TrinaGridColumnIcon).first),
+        );
+        await tester.pump();
+
+        expect(heldColumnMarkFinder(), findsOneWidget);
+
+        await gesture.up();
+        await tester.pumpAndSettle();
+
+        expect(heldColumnMarkFinder(), findsNothing);
+      },
+    );
+    testWidgets(
+      'When the pointer leaves the header row during a drag, columns should still be moved.',
+      (tester) async {
+        await buildGrid(tester, columns: columns, rows: rows);
+
+        final gesture = await tester.startGesture(
+          tester.getCenter(find.text('col1')),
+        );
+        await gesture.moveBy(const Offset(125, 100));
+        await gesture.moveBy(const Offset(125, 100));
+        await tester.pump();
+
+        expect(stateManager.columns.map((e) => e.field).toList(), [
+          'col2',
+          'col1',
+        ]);
 
         await gesture.up();
         await tester.pumpAndSettle();
@@ -785,8 +840,8 @@ void main() {
         }
 
         // If column-reorder erroneously kicked in, the Draggable would
-        // mount its feedback (TrinaShadowContainer) into the overlay.
-        expect(find.byType(TrinaShadowContainer), findsNothing);
+        // mount its feedback into the overlay.
+        expect(columnDragFeedbackFinder, findsNothing);
 
         await gesture.up();
         await tester.pumpAndSettle();
