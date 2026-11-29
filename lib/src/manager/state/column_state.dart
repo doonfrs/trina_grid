@@ -94,6 +94,12 @@ abstract class IColumnState {
 
   void removeColumns(List<TrinaColumn> columns);
 
+  /// The column whose title is being dragged to change the column order,
+  /// or null when no column is dragged.
+  TrinaColumn? get dragColumn;
+
+  void setDragColumn(TrinaColumn? column, {bool notify = true});
+
   /// Move [column] position to [targetColumn].
   ///
   /// In case of [column.frozen.isNone] and [targetColumn.frozen.isFroze],
@@ -148,6 +154,22 @@ abstract class IColumnState {
 }
 
 mixin ColumnState implements ITrinaGridState {
+  TrinaColumn? _dragColumn;
+
+  @override
+  TrinaColumn? get dragColumn => _dragColumn;
+
+  @override
+  void setDragColumn(TrinaColumn? column, {bool notify = true}) {
+    if (_dragColumn == column) {
+      return;
+    }
+
+    _dragColumn = column;
+
+    notifyListeners(notify, setDragColumn.hashCode);
+  }
+
   @override
   List<TrinaColumn> get columns => List.from(refColumns, growable: false);
 
@@ -999,6 +1021,8 @@ mixin ColumnState implements ITrinaGridState {
   }
 
   /// Check the width limit before changing the TrinaColumnFrozen value.
+
+
   ///
   /// In the following situations, need to check the frozen column width limit.
   /// 1. Change the width of the frozen column

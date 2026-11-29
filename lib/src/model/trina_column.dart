@@ -84,6 +84,16 @@ class TrinaColumn {
   /// Text alignment in Title. (Left, Right, Center)
   TrinaColumnTextAlign titleTextAlign;
 
+  /// The direction the cell text is read in, for a column whose values read
+  /// against the grid, such as phone numbers or codes in a right to left grid.
+  ///
+  /// Only the reading order changes. [textAlign] still follows the direction
+  /// of the grid, so the column keeps its side. Null uses the grid direction.
+  TextDirection? textDirection;
+
+  /// The direction the title is read in. Works like [textDirection].
+  TextDirection? titleTextDirection;
+
   /// Freeze the column to the left and right.
   /// If the total width of the non-frozen column is 200 or less,
   /// it is processed to be unfreeze even if the frozen column is set.
@@ -356,6 +366,8 @@ class TrinaColumn {
     this.cellPadding,
     this.textAlign = TrinaColumnTextAlign.start,
     this.titleTextAlign = TrinaColumnTextAlign.start,
+    this.textDirection,
+    this.titleTextDirection,
     this.frozen = TrinaColumnFrozen.none,
     this.sort = TrinaColumnSort.none,
     this.sortPriority = 0,
@@ -786,6 +798,19 @@ enum TrinaColumnTextAlign {
       case TrinaColumnTextAlign.end:
         return TextAlign.end;
     }
+  }
+
+  /// [value] with start and end turned into the side they mean in a grid
+  /// read in [direction], so the text keeps that side when it is itself read
+  /// the other way.
+  TextAlign resolve(TextDirection direction) {
+    final isLTR = direction == TextDirection.ltr;
+
+    return switch (this) {
+      TrinaColumnTextAlign.start => isLTR ? TextAlign.left : TextAlign.right,
+      TrinaColumnTextAlign.end => isLTR ? TextAlign.right : TextAlign.left,
+      _ => value,
+    };
   }
 
   AlignmentGeometry get alignmentValue {

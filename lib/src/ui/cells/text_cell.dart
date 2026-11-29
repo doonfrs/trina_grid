@@ -306,7 +306,10 @@ mixin TextCellState<T extends TextCell> on State<T> implements TextFieldProps {
         maxLines: 1,
         keyboardType: keyboardType,
         inputFormatters: inputFormatters,
-        textAlign: widget.column.textAlign.value,
+        textAlign: widget.column.textAlign.resolve(
+          widget.stateManager.textDirection,
+        ),
+        textDirection: widget.column.textDirection,
       ),
     );
 

@@ -2,6 +2,7 @@ import 'dart:collection';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:trina_grid/trina_grid.dart';
 
 /// It is used to lay out the widgets
@@ -38,7 +39,7 @@ class TrinaVisibilityLayout extends RenderObjectWidget
 
   @override
   RenderCustomMultiChildLayoutBox createRenderObject(BuildContext context) {
-    return RenderCustomMultiChildLayoutBox(delegate: delegate);
+    return _RenderGlidingLayoutBox(delegate: delegate);
   }
 
   @override
@@ -47,6 +48,117 @@ class TrinaVisibilityLayout extends RenderObjectWidget
     RenderCustomMultiChildLayoutBox renderObject,
   ) {
     renderObject.delegate = delegate;
+  }
+}
+
+/// Lays out like [RenderCustomMultiChildLayoutBox], and when its children
+/// change order it paints them gliding from their old place to the new one.
+///
+/// Only the painting glides. Layout and hit testing use the new place at once.
+///
+/// Children are followed by their [LayoutId.id], because the render objects
+/// keep their slot and take the id of whatever is laid out there.
+class _RenderGlidingLayoutBox extends RenderCustomMultiChildLayoutBox {
+  _RenderGlidingLayoutBox({required super.delegate});
+
+  static const Duration _duration = Duration(milliseconds: 200);
+
+  static const Curve _curve = Curves.easeOutCubic;
+
+  /// Where each child was placed by the last layout.
+  Map<Object, double> _dx = {};
+
+  /// How far from its place each child is painted when the glide starts.
+  Map<Object, double> _startShift = {};
+
+  Ticker? _ticker;
+
+  double _progress = 1;
+
+  double _shift(Object? id) {
+    return (_startShift[id] ?? 0) * (1 - _curve.transform(_progress));
+  }
+
+  /// Whether two children that were side by side one way are now the other
+  /// way round. Resizing, hiding or adding children never does that.
+  bool _reordered(Map<Object, double> oldDx) {
+    Object? previous;
+
+    for (final id in _dx.keys) {
+      if (!oldDx.containsKey(id)) {
+        continue;
+      }
+      if (previous != null &&
+          (oldDx[id]! - oldDx[previous]!) * (_dx[id]! - _dx[previous]!) < 0) {
+        return true;
+      }
+      previous = id;
+    }
+
+    return false;
+  }
+
+  void _tick(Duration elapsed) {
+    _progress = (elapsed.inMicroseconds / _duration.inMicroseconds).clamp(0, 1);
+
+    if (_progress == 1) {
+      _ticker!.stop();
+      _startShift = {};
+    }
+
+    markNeedsPaint();
+  }
+
+  @override
+  void performLayout() {
+    final oldDx = _dx;
+
+    super.performLayout();
+
+    _dx = {};
+    for (RenderBox? child = firstChild; child != null;) {
+      final parentData = child.parentData! as MultiChildLayoutParentData;
+      _dx[parentData.id!] = parentData.offset.dx;
+      child = parentData.nextSibling;
+    }
+
+    if (!_reordered(oldDx)) {
+      return;
+    }
+
+    // A glide that is still running carries on from where it is painted.
+    _startShift = {
+      for (final MapEntry(key: id, value: dx) in _dx.entries)
+        if (oldDx[id] case final double old) id: old + _shift(id) - dx,
+    };
+    _progress = 0;
+    _ticker ??= Ticker(_tick);
+    _ticker!
+      ..stop()
+      ..start();
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    if (_startShift.isEmpty) {
+      super.paint(context, offset);
+      return;
+    }
+
+    for (RenderBox? child = firstChild; child != null;) {
+      final parentData = child.parentData! as MultiChildLayoutParentData;
+      context.paintChild(
+        child,
+        parentData.offset + offset + Offset(_shift(parentData.id), 0),
+      );
+      child = parentData.nextSibling;
+    }
+  }
+
+  @override
+  void dispose() {
+    _ticker?.dispose();
+    super.dispose();
   }
 }
 

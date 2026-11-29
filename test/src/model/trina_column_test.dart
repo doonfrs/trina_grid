@@ -84,6 +84,19 @@ void main() {
   });
 
   group('TrinaColumnTextAlign', () {
+    test('resolve should turn start and end into a side', () {
+      const ltr = TextDirection.ltr;
+      const rtl = TextDirection.rtl;
+
+      expect(TrinaColumnTextAlign.start.resolve(ltr), TextAlign.left);
+      expect(TrinaColumnTextAlign.start.resolve(rtl), TextAlign.right);
+      expect(TrinaColumnTextAlign.end.resolve(ltr), TextAlign.right);
+      expect(TrinaColumnTextAlign.end.resolve(rtl), TextAlign.left);
+      expect(TrinaColumnTextAlign.left.resolve(rtl), TextAlign.left);
+      expect(TrinaColumnTextAlign.center.resolve(rtl), TextAlign.center);
+      expect(TrinaColumnTextAlign.right.resolve(ltr), TextAlign.right);
+    });
+
     test('isStart', () {
       // given
       const TrinaColumnTextAlign textAlign = TrinaColumnTextAlign.start;
