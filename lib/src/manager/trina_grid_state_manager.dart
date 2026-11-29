@@ -122,6 +122,25 @@ class TrinaGridStateChangeNotifier extends TrinaChangeNotifier
     _initialize();
   }
 
+  bool _isDisposed = false;
+
+  @override
+  void notifyResizingListeners() {
+    // resizingChangeNotifier is disposed with the grid, a late layout pass
+    // must not notify it.
+    if (_isDisposed) return;
+
+    super.notifyResizingListeners();
+  }
+
+  @override
+  void dispose() {
+    _isDisposed = true;
+    resizingChangeNotifier.dispose();
+
+    super.dispose();
+  }
+
   final double? rowsCacheExtent;
 
   /// {@macro trina_grid_row_wrapper}
