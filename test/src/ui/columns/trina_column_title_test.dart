@@ -463,6 +463,33 @@ void main() {
       },
     );
     testWidgets(
+      'When columns are moved, they should glide to their new place and then rest.',
+      (tester) async {
+        await buildGrid(tester, columns: columns, rows: rows);
+
+        stateManager.moveColumn(column: columns[0], targetColumn: columns[1]);
+        await tester.pump();
+
+        expect(tester.hasRunningAnimations, isTrue);
+
+        // The glide is timed from its first frame.
+        await tester.pump(const Duration(milliseconds: 16));
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(tester.hasRunningAnimations, isFalse);
+      },
+    );
+    testWidgets('When a column is resized, columns should not glide.', (
+      tester,
+    ) async {
+      await buildGrid(tester, columns: columns, rows: rows);
+
+      stateManager.resizeColumn(stateManager.columns.first, 40);
+      await tester.pump();
+
+      expect(tester.hasRunningAnimations, isFalse);
+    });
+    testWidgets(
       'When dragging a column, the feedback should cover the header and stay in the header row.',
       (tester) async {
         await buildGrid(tester, columns: columns, rows: rows);

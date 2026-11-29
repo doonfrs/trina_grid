@@ -17,7 +17,7 @@ The most intuitive way to move columns is through the user interface:
 3. Drag the column to the desired position
 4. Release the mouse button to keep the column in its new position
 
-The header slides along the header row at the column's own size, and the other columns make room as its middle passes theirs, so the grid always shows the order you get when you release the mouse button. The place the column takes is highlighted with `TrinaGridStyleConfig.dragTargetColumnColor`.
+The header slides along the header row at the column's own size, and the other columns glide aside as its middle passes theirs, so the grid always shows the order you get when you release the mouse button. The place the column takes is highlighted with `TrinaGridStyleConfig.dragTargetColumnColor`.
 
 Because the columns move while you drag, `onColumnsMoved` is called for every position the column passes through, not once on release.
 
