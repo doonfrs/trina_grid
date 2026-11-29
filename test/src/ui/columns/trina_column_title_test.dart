@@ -431,7 +431,7 @@ void main() {
     );
     testWidgets(
       'When a narrow column is dragged over a wider one, '
-      'columns should be moved only once the pointer reaches its new place.',
+      'columns should be moved only once its middle passes the middle of the wider one.',
       (tester) async {
         columns[0].width = 100;
         columns[1].width = 300;
@@ -442,21 +442,42 @@ void main() {
 
         final gesture = await tester.startGesture(const Offset(50, 20));
         await gesture.moveTo(const Offset(150, 20));
-        await gesture.moveTo(const Offset(250, 20));
+        await gesture.moveTo(const Offset(240, 20));
         await tester.pump();
 
         expect(fields(), ['col1', 'col2']);
 
-        await gesture.moveTo(const Offset(350, 20));
+        await gesture.moveTo(const Offset(260, 20));
         await tester.pump();
 
         expect(fields(), ['col2', 'col1']);
 
-        await gesture.moveTo(const Offset(340, 20));
-        await gesture.moveTo(const Offset(330, 20));
+        await gesture.moveTo(const Offset(250, 20));
+        await gesture.moveTo(const Offset(240, 20));
         await tester.pump();
 
         expect(fields(), ['col2', 'col1']);
+
+        await gesture.up();
+        await tester.pumpAndSettle();
+      },
+    );
+    testWidgets(
+      'When dragging a column, the feedback should cover the header and stay in the header row.',
+      (tester) async {
+        await buildGrid(tester, columns: columns, rows: rows);
+
+        final header = tester.getRect(columnTitleDraggableFinder.first);
+
+        final gesture = await tester.startGesture(header.center);
+        await gesture.moveBy(const Offset(30, 0));
+        await gesture.moveBy(const Offset(30, 40));
+        await tester.pump();
+
+        expect(
+          tester.getRect(find.byType(TrinaShadowContainer)),
+          header.shift(const Offset(60, 0)),
+        );
 
         await gesture.up();
         await tester.pumpAndSettle();

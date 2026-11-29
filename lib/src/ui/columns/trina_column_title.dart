@@ -407,23 +407,24 @@ class _DraggableWidget extends StatelessWidget {
       onPointerUp: _handleOnPointerUp,
       child: Draggable<TrinaColumn>(
         data: column,
-        dragAnchorStrategy: pointerDragAnchorStrategy,
-        feedback: FractionalTranslation(
-          translation: const Offset(-0.5, -0.5),
-          child: TrinaShadowContainer(
-            alignment: column.titleTextAlign.alignmentValue,
-            width: column.width,
-            height: stateManager.columnHeight,
-            backgroundColor:
-                stateManager.configuration.style.gridBackgroundColor,
-            borderColor: stateManager.configuration.style.gridBorderColor,
-            child: Text(
-              column.title,
-              style: stateManager.configuration.style.columnTextStyle,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 1,
-              softWrap: false,
-            ),
+        // The feedback covers the header and stays in the header row, so the
+        // header itself appears to slide to its new place.
+        axis: Axis.horizontal,
+        feedback: TrinaShadowContainer(
+          alignment: column.titleTextAlign.alignmentValue,
+          width: column.width,
+          height: stateManager.columnHeight,
+          padding:
+              column.titlePadding ??
+              stateManager.configuration.style.defaultColumnTitlePadding,
+          backgroundColor: stateManager.configuration.style.gridBackgroundColor,
+          borderColor: stateManager.configuration.style.gridBorderColor,
+          child: Text(
+            column.title,
+            style: stateManager.configuration.style.columnTextStyle,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+            softWrap: false,
           ),
         ),
         child: child,
@@ -692,9 +693,9 @@ class _ColumnDragTarget extends StatelessWidget {
     required this.height,
   });
 
-  /// Moves the dragged column here as soon as the pointer is inside the space
-  /// the column takes after the move. Waiting for that keeps a narrow column
-  /// from swapping back and forth with a wider one under a still pointer.
+  /// Moves the dragged column here as soon as the middle of the dragged header
+  /// passes the middle of this column. After the move this column sits on the
+  /// other side of that point, so the two do not swap back and forth.
   ///
   /// [laidOutIndex] is the position this column was built at. Several pointer
   /// events can arrive before the next frame, so after a move the header on
@@ -717,11 +718,13 @@ class _ColumnDragTarget extends StatelessWidget {
       return;
     }
 
-    final pointerX = box.globalToLocal(details.offset).dx;
-    final landsAtRight = (draggedIndex < index) == stateManager.isLTR;
-    final reached = landsAtRight
-        ? pointerX >= box.size.width - dragged.width
-        : pointerX <= dragged.width;
+    final draggedCenter =
+        box.globalToLocal(details.offset).dx + dragged.width / 2;
+    final center = box.size.width / 2;
+    final movesRight = (draggedIndex < index) == stateManager.isLTR;
+    final reached = movesRight
+        ? draggedCenter >= center
+        : draggedCenter <= center;
 
     if (reached) {
       stateManager.moveColumn(column: dragged, targetColumn: column);
