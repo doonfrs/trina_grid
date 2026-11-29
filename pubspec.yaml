@@ -38,6 +38,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  # Pinned by flutter_test, so any version resolves to the SDK's one.
+  leak_tracker_flutter_testing: any
   mockito: ^5.5.0
   build_runner: ^2.6.0
   flutter_lints: ^6.0.0

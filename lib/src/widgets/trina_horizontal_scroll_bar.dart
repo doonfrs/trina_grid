@@ -42,7 +42,7 @@ class TrinaHorizontalScrollBar extends StatefulWidget {
 class _TrinaHorizontalScrollBarState extends State<TrinaHorizontalScrollBar>
     with SingleTickerProviderStateMixin {
   late AnimationController _fadeController;
-  late Animation<double> _fadeAnimation;
+  late CurvedAnimation _fadeAnimation;
   bool _hovering = false;
   bool _isDragging = false;
   bool _isThumbHovered = false;
@@ -167,6 +167,7 @@ class _TrinaHorizontalScrollBarState extends State<TrinaHorizontalScrollBar>
     _hideTimer?.cancel();
     _hideTimer = null;
 
+    _fadeAnimation.dispose();
     _fadeController.dispose();
     super.dispose();
   }

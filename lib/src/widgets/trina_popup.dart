@@ -469,7 +469,8 @@ class _PopupRoute<T> extends PopupRoute<T> {
       child: child,
     );
     if (!animation.isCompleted) {
-      final curvedAnimation = CurvedAnimation(
+      // Created once per route: this method runs on every animation tick.
+      final curvedAnimation = _curvedAnimation ??= CurvedAnimation(
         parent: animation,
         curve: animationCurve,
       );
@@ -507,6 +508,14 @@ class _PopupRoute<T> extends PopupRoute<T> {
 
   @override
   Duration get transitionDuration => animationDuration;
+
+  CurvedAnimation? _curvedAnimation;
+
+  @override
+  void dispose() {
+    _curvedAnimation?.dispose();
+    super.dispose();
+  }
 }
 
 /// Utility class for screen metrics.
