@@ -443,7 +443,7 @@ void main() {
     );
     testWidgets(
       'When a narrow column is dragged over a wider one, '
-      'columns should be moved only once its middle passes the middle of the wider one.',
+      'columns should be moved only once the pointer passes the middle of the wider one.',
       (tester) async {
         columns[0].width = 100;
         columns[1].width = 300;
@@ -522,8 +522,8 @@ void main() {
       },
     );
     testWidgets(
-      'When the pointer passes over the context menu icon during a drag, '
-      'the dragged column should stay marked.',
+      'When the pointer is over another column or its context menu icon '
+      'during a drag, the dragged column should stay marked.',
       (tester) async {
         await buildGrid(tester, columns: columns, rows: rows);
 
@@ -537,11 +537,62 @@ void main() {
         await tester.pump();
 
         expect(heldColumnMarkFinder(), findsOneWidget);
+        expect(stateManager.dragColumn?.field, 'col1');
+
+        await gesture.moveTo(tester.getTopLeft(find.text('col2')));
+        await tester.pump();
+
+        expect(heldColumnMarkFinder(), findsOneWidget);
 
         await gesture.up();
         await tester.pumpAndSettle();
 
         expect(heldColumnMarkFinder(), findsNothing);
+        expect(stateManager.dragColumn, isNull);
+      },
+    );
+    testWidgets(
+      'When a column is dragged across columns of different widths and back, '
+      'it should never step against the pointer.',
+      (tester) async {
+        final columns = [
+          for (final MapEntry(key: field, value: width) in {
+            'a': 100.0,
+            'b': 300.0,
+            'c': 80.0,
+            'd': 200.0,
+          }.entries)
+            TrinaColumn(
+              title: field,
+              field: field,
+              width: width,
+              type: TrinaColumnType.text(),
+            ),
+        ];
+        await buildGrid(tester, columns: columns, rows: []);
+        // The grid reorders the list it was given, so keep the column itself.
+        final dragged = columns[0];
+        int index() => stateManager.columns.indexOf(dragged);
+
+        final gesture = await tester.startGesture(
+          tester.getCenter(find.text('a')),
+        );
+
+        for (final direction in [1, -1]) {
+          for (var step = 0; step < 100; step += 1) {
+            final before = index();
+
+            await gesture.moveBy(Offset(7.0 * direction, 0));
+            await tester.pump(const Duration(milliseconds: 16));
+
+            expect((index() - before) * direction, greaterThanOrEqualTo(0));
+          }
+
+          expect(index(), direction == 1 ? columns.length - 1 : 0);
+        }
+
+        await gesture.up();
+        await tester.pumpAndSettle();
       },
     );
     testWidgets(
