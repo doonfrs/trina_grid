@@ -695,6 +695,10 @@ class TrinaSmoothScrollableState extends State<Scrollable>
 
   @override
   void dispose() {
+    // Stop a running wheel scroll, otherwise its timer keeps calling jumpTo
+    // on the disposed position and throws on every tick.
+    _cancelPointerScroll();
+
     if (widget.controller != null) {
       widget.controller!.detach(position);
     } else {
@@ -1018,6 +1022,11 @@ class TrinaSmoothScrollableState extends State<Scrollable>
       _pointerScrollTimer = Timer.periodic(const Duration(milliseconds: 16), (
         Timer timer,
       ) {
+        if (!mounted) {
+          _cancelPointerScroll();
+          return;
+        }
+
         final double currentOffset = position.pixels;
         // Ensure the accumulated target is clamped.
         _accumulatedTargetOffset = _accumulatedTargetOffset.clamp(
@@ -1028,9 +1037,9 @@ class TrinaSmoothScrollableState extends State<Scrollable>
 
         // If we're close enough to the target, snap to it.
         if (difference.abs() < 2.0) {
+          // Cancel first, so a throwing jumpTo cannot leave the timer running.
+          _cancelPointerScroll();
           position.jumpTo(_accumulatedTargetOffset);
-          timer.cancel();
-          _pointerScrollTimer = null;
         } else {
           // Increment 30% of the remaining difference for faster response.
           final double increment = difference * 0.3;
