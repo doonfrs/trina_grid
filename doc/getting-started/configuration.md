@@ -381,6 +381,21 @@ TrinaColumn(
 )
 ```
 
+### Text direction
+
+A column whose values read against the grid, such as phone numbers or codes in a right to left grid, can set the direction its text is read in. `textDirection` applies to the cells, also while editing, and `titleTextDirection` to the title. Only the reading order changes: `textAlign` and `titleTextAlign` still follow the direction of the grid, so the column keeps its side.
+
+```dart
+TrinaColumn(
+  title: 'Phone',
+  field: 'phone',
+  type: TrinaColumnType.text(),
+  textDirection: TextDirection.ltr,
+)
+```
+
+Cells drawn by a `renderer` and titles drawn by a `titleRenderer` are not affected.
+
 ## Row-Specific Configuration
 
 Rows can also have specific configurations:

@@ -36,6 +36,8 @@ class TrinaColumnTitleState extends TrinaStateWithChange<TrinaColumnTitle> {
 
   bool _hasMultipleSorts = false;
 
+  bool _isDragged = false;
+
   bool get showContextIcon {
     return widget.column.enableContextMenu ||
         widget.column.enableDropToResize ||
@@ -73,6 +75,10 @@ class TrinaColumnTitleState extends TrinaStateWithChange<TrinaColumnTitle> {
     _hasMultipleSorts = update<bool>(
       _hasMultipleSorts,
       stateManager.sortedColumns.length > 1,
+    );
+    _isDragged = update<bool>(
+      _isDragged,
+      stateManager.dragColumn?.key == widget.column.key,
     );
   }
 
@@ -169,13 +175,6 @@ class TrinaColumnTitleState extends TrinaStateWithChange<TrinaColumnTitle> {
     }
 
     if (widget.column.enableColumnDrag) {
-      // NOTE: The order is important; `Draggable` wraps `DragTarget`
-      title = _ColumnDragTarget(
-        column: widget.column,
-        stateManager: stateManager,
-        height: widget.height,
-        child: title,
-      );
       title = _DraggableWidget(
         stateManager: stateManager,
         column: widget.column,
@@ -183,21 +182,33 @@ class TrinaColumnTitleState extends TrinaStateWithChange<TrinaColumnTitle> {
       );
     }
 
-    if (isCustom) {
-      return title;
+    if (!isCustom) {
+      title = Stack(
+        children: [
+          Positioned(left: 0, right: 0, child: title),
+          if (showContextIcon)
+            Positioned.directional(
+              textDirection: stateManager.textDirection,
+              end: -3,
+              child: contextMenuIcon,
+            ),
+        ],
+      );
     }
 
-    return Stack(
-      children: [
-        Positioned(left: 0, right: 0, child: title),
-        if (showContextIcon)
-          Positioned.directional(
-            textDirection: stateManager.textDirection,
-            end: -3,
-            child: contextMenuIcon,
-          ),
-      ],
-    );
+    if (widget.column.enableColumnDrag) {
+      // The drop target covers the whole header, context icon included, so a
+      // drag passing over the icon stays on this column.
+      title = _ColumnDragTarget(
+        column: widget.column,
+        stateManager: stateManager,
+        height: widget.height,
+        isDragged: _isDragged,
+        child: title,
+      );
+    }
+
+    return title;
   }
 
   Widget _buildContextMenuIcon(TrinaGridStyleConfig style) {
@@ -406,27 +417,20 @@ class _DraggableWidget extends StatelessWidget {
       onPointerUp: _handleOnPointerUp,
       child: Draggable<TrinaColumn>(
         data: column,
+        // Nothing is lifted above the grid: the column stays in its row and
+        // glides to its new place. The empty feedback only carries the drag,
+        // at the pointer and locked to the header row, so the reorder goes on
+        // when the pointer leaves the row.
+        axis: Axis.horizontal,
         dragAnchorStrategy: pointerDragAnchorStrategy,
-        feedback: FractionalTranslation(
-          translation: const Offset(-0.5, -0.5),
-          child: TrinaShadowContainer(
-            alignment: column.titleTextAlign.alignmentValue,
-            width: TrinaGridSettings.minColumnWidth,
-            height: stateManager.columnHeight,
-            backgroundColor:
-                stateManager.configuration.style.gridBackgroundColor,
-            borderColor: stateManager.configuration.style.gridBorderColor,
-            child: Text(
-              column.title,
-              style: stateManager.configuration.style.columnTextStyle.copyWith(
-                fontSize: 12,
-              ),
-              overflow: TextOverflow.ellipsis,
-              maxLines: 1,
-              softWrap: false,
-            ),
-          ),
+        feedback: const SizedBox.shrink(
+          key: ValueKey('ColumnTitleDragFeedback'),
         ),
+        onDragStarted: () => stateManager.setDragColumn(column),
+        // One of these two is always called, also when the title was scrolled
+        // out of view during the drag.
+        onDragCompleted: () => stateManager.setDragColumn(null),
+        onDraggableCanceled: (_, _) => stateManager.setDragColumn(null),
         child: child,
       ),
     );
@@ -672,7 +676,10 @@ class _ColumnTextWidgetState extends TrinaStateWithChange<_ColumnTextWidget> {
       overflow: TextOverflow.ellipsis,
       softWrap: false,
       maxLines: 1,
-      textAlign: widget.column.titleTextAlign.value,
+      textAlign: widget.column.titleTextAlign.resolve(
+        stateManager.textDirection,
+      ),
+      textDirection: widget.column.titleTextDirection,
     );
   }
 }
@@ -686,51 +693,95 @@ class _ColumnDragTarget extends StatelessWidget {
 
   final double height;
 
+  /// Whether this is the column being dragged, which is marked for the whole
+  /// drag wherever the pointer is.
+  final bool isDragged;
+
   const _ColumnDragTarget({
     required this.stateManager,
     required this.column,
     required this.child,
     required this.height,
+    required this.isDragged,
   });
+
+  /// Moves the dragged column here as soon as the pointer is past the middle
+  /// of this column, or already inside the space the dragged column takes
+  /// after the move. Either way this column then sits on the other side of
+  /// that point, so the two do not swap back and forth.
+  ///
+  /// [laidOutIndex] is the position this column was built at. Several pointer
+  /// events can arrive before the next frame, so after a move the header on
+  /// screen is still in the old order and must not be measured again.
+  void _moveWhenReached(
+    BuildContext context,
+    DragTargetDetails<TrinaColumn> details,
+    int? laidOutIndex,
+  ) {
+    final dragged = details.data;
+    final draggedIndex = stateManager.columnIndex(dragged);
+    final index = stateManager.columnIndex(column);
+    final box = context.findRenderObject();
+
+    if (dragged.key == column.key ||
+        draggedIndex == null ||
+        index == null ||
+        index != laidOutIndex ||
+        box is! RenderBox) {
+      return;
+    }
+
+    final width = box.size.width;
+    final pointerX = box.globalToLocal(details.offset).dx;
+    final landsAtRight = (draggedIndex < index) == stateManager.isLTR;
+    final reached = landsAtRight
+        ? pointerX >= min(width - dragged.width, width / 2)
+        : pointerX <= max(dragged.width, width / 2);
+
+    if (reached) {
+      stateManager.moveColumn(column: dragged, targetColumn: column);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final laidOutIndex = stateManager.columnIndex(column);
+
     return DragTarget<TrinaColumn>(
-      onWillAcceptWithDetails: (columnToDrag) {
-        return columnToDrag.data.key != column.key &&
-            !stateManager.limitMoveColumn(
-              column: columnToDrag.data,
+      onWillAcceptWithDetails: (details) {
+        if (details.data.key == column.key ||
+            stateManager.limitMoveColumn(
+              column: details.data,
               targetColumn: column,
-            );
-      },
-      onAcceptWithDetails: (columnToMove) {
-        if (columnToMove.data.key != column.key) {
-          stateManager.moveColumn(
-            column: columnToMove.data,
-            targetColumn: column,
-          );
+            )) {
+          return false;
         }
+        _moveWhenReached(context, details, laidOutIndex);
+        return true;
       },
+      onMove: (details) => _moveWhenReached(context, details, laidOutIndex),
       builder: (context, candidate, rejectedData) {
-        final bool hasDragTarget = candidate.isNotEmpty;
-
-        final style = stateManager.style;
-
+        // The color goes behind the title and the border in front of it, so
+        // the title stays readable with an opaque color. The tree keeps its
+        // shape whether dragged or not, which keeps the title's state.
         return SizedBox(
           width: column.width,
           height: height,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              child,
-              if (hasDragTarget)
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: style.dragTargetColumnColor,
-                    border: Border.all(color: Colors.blue, width: 1.5),
-                  ),
-                ),
-            ],
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: isDragged
+                  ? stateManager.style.dragTargetColumnColor
+                  : null,
+            ),
+            child: DecoratedBox(
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(
+                border: isDragged
+                    ? Border.all(color: Colors.blue, width: 1.5)
+                    : null,
+              ),
+              child: child,
+            ),
           ),
         );
       },
