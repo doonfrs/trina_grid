@@ -123,9 +123,17 @@ abstract class IColumnState {
   /// Hide or show the [columns] with [hide] value.
   void hideColumns(List<TrinaColumn> columns, bool hide, {bool notify = true});
 
-  void sortAscending(TrinaColumn column, {bool notify = true, bool append = false});
+  void sortAscending(
+    TrinaColumn column, {
+    bool notify = true,
+    bool append = false,
+  });
 
-  void sortDescending(TrinaColumn column, {bool notify = true, bool append = false});
+  void sortDescending(
+    TrinaColumn column, {
+    bool notify = true,
+    bool append = false,
+  });
 
   void sortBySortIdx(TrinaColumn column, {bool notify = true});
 
@@ -368,8 +376,10 @@ mixin ColumnState implements ITrinaGridState {
   @override
   void toggleSortColumn(TrinaColumn column, {bool? multiSort}) {
     final oldSort = column.sort;
-    final isMulti = multiSort ??
-        (configuration.enableMultiColumnSort && (keyPressed.shift || keyPressed.ctrl));
+    final isMulti =
+        multiSort ??
+        (configuration.enableMultiColumnSort &&
+            (keyPressed.shift || keyPressed.ctrl));
 
     if (column.sort.isNone) {
       sortAscending(column, append: isMulti, notify: false);
@@ -726,10 +736,9 @@ mixin ColumnState implements ITrinaGridState {
   }
 
   @override
-  List<TrinaColumn> get sortedColumns => refColumns.originalList
-      .where((c) => !c.sort.isNone)
-      .toList()
-    ..sort((a, b) => a.sortPriority.compareTo(b.sortPriority));
+  List<TrinaColumn> get sortedColumns =>
+      refColumns.originalList.where((c) => !c.sort.isNone).toList()
+        ..sort((a, b) => a.sortPriority.compareTo(b.sortPriority));
 
   int _compareSortIdx(TrinaRow a, TrinaRow b) {
     return a.sortIdx.compareTo(b.sortIdx);
@@ -739,12 +748,13 @@ mixin ColumnState implements ITrinaGridState {
     if (sortOnlyEvent) return;
 
     final sorts = sortedColumns;
-    final targetColumn = primaryColumn ??
+    final targetColumn =
+        primaryColumn ??
         (sorts.isNotEmpty
             ? sorts.first
             : (refColumns.originalList.isNotEmpty
-                ? refColumns.originalList.first
-                : null));
+                  ? refColumns.originalList.first
+                  : null));
 
     int Function(TrinaRow, TrinaRow) compare;
 
@@ -761,10 +771,15 @@ mixin ColumnState implements ITrinaGridState {
           final cellA = a.cells[field];
           final cellB = b.cells[field];
           if (cellA == null || cellB == null) {
-            if (cellA == null && cellB == null) return a.sortIdx.compareTo(b.sortIdx);
+            if (cellA == null && cellB == null) {
+              return a.sortIdx.compareTo(b.sortIdx);
+            }
             return cellA == null ? -1 : 1;
           }
-          final cmp = type.compare(cellA.valueForSorting, cellB.valueForSorting);
+          final cmp = type.compare(
+            cellA.valueForSorting,
+            cellB.valueForSorting,
+          );
           return cmp != 0 ? cmp : a.sortIdx.compareTo(b.sortIdx);
         };
       } else {
@@ -772,16 +787,24 @@ mixin ColumnState implements ITrinaGridState {
           final cellA = a.cells[field];
           final cellB = b.cells[field];
           if (cellA == null || cellB == null) {
-            if (cellA == null && cellB == null) return a.sortIdx.compareTo(b.sortIdx);
+            if (cellA == null && cellB == null) {
+              return a.sortIdx.compareTo(b.sortIdx);
+            }
             return cellA == null ? -1 : 1;
           }
-          final cmp = type.compare(cellB.valueForSorting, cellA.valueForSorting);
+          final cmp = type.compare(
+            cellB.valueForSorting,
+            cellA.valueForSorting,
+          );
           return cmp != 0 ? cmp : a.sortIdx.compareTo(b.sortIdx);
         };
       }
     } else {
       final criteria = sorts
-          .map((c) => (field: c.field, type: c.type, isAscending: c.sort.isAscending))
+          .map(
+            (c) =>
+                (field: c.field, type: c.type, isAscending: c.sort.isAscending),
+          )
           .toList(growable: false);
 
       compare = (TrinaRow a, TrinaRow b) {
@@ -906,11 +929,7 @@ mixin ColumnState implements ITrinaGridState {
         TrinaGridChangeColumnSortEvent(
           column: refColumns.originalList.isNotEmpty
               ? refColumns.originalList.first
-              : TrinaColumn(
-                  title: '',
-                  field: '',
-                  type: TrinaColumnType.text(),
-                ),
+              : TrinaColumn(title: '', field: '', type: TrinaColumnType.text()),
           oldSort: TrinaColumnSort.none,
         ),
       );
@@ -1021,8 +1040,6 @@ mixin ColumnState implements ITrinaGridState {
   }
 
   /// Check the width limit before changing the TrinaColumnFrozen value.
-
-
   ///
   /// In the following situations, need to check the frozen column width limit.
   /// 1. Change the width of the frozen column
@@ -1044,8 +1061,6 @@ mixin ColumnState implements ITrinaGridState {
 
     return !enoughFrozenColumnsWidth(maxWidth! - offsetWidth);
   }
-
-
 
   List<int> _findIndexOfColumns(List<TrinaColumn> findColumns) {
     SplayTreeMap<int, int> found = SplayTreeMap();
