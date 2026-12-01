@@ -45,6 +45,8 @@ Column moving has special behavior when working with frozen columns:
 2. There are width limitations when moving columns to frozen areas to ensure the frozen area doesn't exceed the available space
 3. The system handles the transition between different frozen states (start, end, none) automatically
 
+When you drag a column header, this happens during the drag, not on release. A column dragged onto a frozen column becomes frozen and joins the frozen area right away, and it is unfrozen again if you drag it back over a non-frozen column before releasing.
+
 ## Limitations
 
 ### Width Limitations

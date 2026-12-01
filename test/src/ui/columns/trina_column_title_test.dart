@@ -617,6 +617,59 @@ void main() {
       },
     );
     testWidgets(
+      'When a column is dragged onto a frozen column and back off it, '
+      'it should be frozen and unfrozen during the drag.',
+      (tester) async {
+        final columns = [
+          for (final field in ['a', 'b', 'c', 'd'])
+            TrinaColumn(
+              title: field,
+              field: field,
+              width: 150,
+              type: TrinaColumnType.text(),
+              frozen: field == 'a'
+                  ? TrinaColumnFrozen.start
+                  : TrinaColumnFrozen.none,
+            ),
+        ];
+        await buildGrid(tester, columns: columns, rows: []);
+
+        List<String> fields() =>
+            stateManager.columns.map((e) => e.field).toList();
+        TrinaColumnFrozen frozenOf(String field) =>
+            stateManager.refColumns.firstWhere((c) => c.field == field).frozen;
+
+        Future<void> moveInSteps(TestGesture gesture, double dx) async {
+          for (var moved = 0.0; moved < dx.abs(); moved += 7) {
+            await gesture.moveBy(Offset(7.0 * dx.sign, 0));
+            await tester.pump(const Duration(milliseconds: 16));
+          }
+        }
+
+        final gesture = await tester.startGesture(
+          tester.getCenter(find.text('b')),
+        );
+
+        await moveInSteps(gesture, -120);
+
+        expect(fields(), ['b', 'a', 'c', 'd']);
+        expect(frozenOf('b'), TrinaColumnFrozen.start);
+        expect(stateManager.dragColumn?.field, 'b');
+
+        await moveInSteps(gesture, 330);
+
+        expect(fields(), ['a', 'c', 'b', 'd']);
+        expect(frozenOf('b'), TrinaColumnFrozen.none);
+        expect(frozenOf('a'), TrinaColumnFrozen.start);
+
+        await gesture.up();
+        await tester.pumpAndSettle();
+
+        expect(fields(), ['a', 'c', 'b', 'd']);
+        expect(stateManager.dragColumn, isNull);
+      },
+    );
+    testWidgets(
       'When dragging and dropping to the same column, moveColumn should not be called.',
       (tester) async {
         await buildGrid(tester, columns: columns, rows: rows);
@@ -882,9 +935,7 @@ void main() {
         // Manually drive the gesture so we can inspect the widget tree
         // mid-drag. Releasing the pointer would tear down any Draggable
         // feedback before we could observe it.
-        final gesture = await tester.startGesture(
-          tester.getCenter(iconFinder),
-        );
+        final gesture = await tester.startGesture(tester.getCenter(iconFinder));
         // kTouchSlop is 18 px; move well past it so any pan recognizer
         // (including the parent Draggable) would have claimed by now.
         for (var i = 0; i < 20; i++) {

@@ -116,120 +116,125 @@ class _FakeChangeNotifier_12 extends _i1.SmartFake
     : super(parent, parentInvocation);
 }
 
-class _FakeOffset_13 extends _i1.SmartFake implements _i5.Offset {
-  _FakeOffset_13(Object parent, Invocation parentInvocation)
+class _FakeTextScaler_13 extends _i1.SmartFake implements _i3.TextScaler {
+  _FakeTextScaler_13(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTrinaChangeNotifierFilter_14<T1> extends _i1.SmartFake
+class _FakeOffset_14 extends _i1.SmartFake implements _i5.Offset {
+  _FakeOffset_14(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
+class _FakeTrinaChangeNotifierFilter_15<T1> extends _i1.SmartFake
     implements _i2.TrinaChangeNotifierFilter<T1> {
-  _FakeTrinaChangeNotifierFilter_14(Object parent, Invocation parentInvocation)
+  _FakeTrinaChangeNotifierFilter_15(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTrinaAutoSize_15<T> extends _i1.SmartFake
+class _FakeTrinaAutoSize_16<T> extends _i1.SmartFake
     implements _i2.TrinaAutoSize<T> {
-  _FakeTrinaAutoSize_15(Object parent, Invocation parentInvocation)
+  _FakeTrinaAutoSize_16(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTrinaResize_16<T> extends _i1.SmartFake
+class _FakeTrinaResize_17<T> extends _i1.SmartFake
     implements _i2.TrinaResize<T> {
-  _FakeTrinaResize_16(Object parent, Invocation parentInvocation)
+  _FakeTrinaResize_17(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTrinaGridCellPosition_17 extends _i1.SmartFake
+class _FakeTrinaGridCellPosition_18 extends _i1.SmartFake
     implements _i2.TrinaGridCellPosition {
-  _FakeTrinaGridCellPosition_17(Object parent, Invocation parentInvocation)
+  _FakeTrinaGridCellPosition_18(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTrinaRow_18<T> extends _i1.SmartFake implements _i2.TrinaRow<T> {
-  _FakeTrinaRow_18(Object parent, Invocation parentInvocation)
+class _FakeTrinaRow_19<T> extends _i1.SmartFake implements _i2.TrinaRow<T> {
+  _FakeTrinaRow_19(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTrinaGridStateManager_19 extends _i1.SmartFake
+class _FakeTrinaGridStateManager_20 extends _i1.SmartFake
     implements _i2.TrinaGridStateManager {
-  _FakeTrinaGridStateManager_19(Object parent, Invocation parentInvocation)
+  _FakeTrinaGridStateManager_20(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeStreamSubscription_20<T> extends _i1.SmartFake
+class _FakeStreamSubscription_21<T> extends _i1.SmartFake
     implements _i6.StreamSubscription<T> {
-  _FakeStreamSubscription_20(Object parent, Invocation parentInvocation)
+  _FakeStreamSubscription_21(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeScrollController_21 extends _i1.SmartFake
+class _FakeScrollController_22 extends _i1.SmartFake
     implements _i3.ScrollController {
-  _FakeScrollController_21(Object parent, Invocation parentInvocation)
+  _FakeScrollController_22(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeScrollPosition_22 extends _i1.SmartFake
+class _FakeScrollPosition_23 extends _i1.SmartFake
     implements _i3.ScrollPosition {
-  _FakeScrollPosition_22(Object parent, Invocation parentInvocation)
+  _FakeScrollPosition_23(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeScrollPhysics_23 extends _i1.SmartFake implements _i3.ScrollPhysics {
-  _FakeScrollPhysics_23(Object parent, Invocation parentInvocation)
+class _FakeScrollPhysics_24 extends _i1.SmartFake implements _i3.ScrollPhysics {
+  _FakeScrollPhysics_24(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeScrollContext_24 extends _i1.SmartFake implements _i3.ScrollContext {
-  _FakeScrollContext_24(Object parent, Invocation parentInvocation)
+class _FakeScrollContext_25 extends _i1.SmartFake implements _i3.ScrollContext {
+  _FakeScrollContext_25(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeValueNotifier_25<T> extends _i1.SmartFake
+class _FakeValueNotifier_26<T> extends _i1.SmartFake
     implements _i3.ValueNotifier<T> {
-  _FakeValueNotifier_25(Object parent, Invocation parentInvocation)
+  _FakeValueNotifier_26(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeScrollHoldController_26 extends _i1.SmartFake
+class _FakeScrollHoldController_27 extends _i1.SmartFake
     implements _i3.ScrollHoldController {
-  _FakeScrollHoldController_26(Object parent, Invocation parentInvocation)
+  _FakeScrollHoldController_27(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeDrag_27 extends _i1.SmartFake implements _i7.Drag {
-  _FakeDrag_27(Object parent, Invocation parentInvocation)
+class _FakeDrag_28 extends _i1.SmartFake implements _i7.Drag {
+  _FakeDrag_28(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeScrollMetrics_28 extends _i1.SmartFake implements _i3.ScrollMetrics {
-  _FakeScrollMetrics_28(Object parent, Invocation parentInvocation)
+class _FakeScrollMetrics_29 extends _i1.SmartFake implements _i3.ScrollMetrics {
+  _FakeScrollMetrics_29(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFuture_29<T1> extends _i1.SmartFake implements _i6.Future<T1> {
-  _FakeFuture_29(Object parent, Invocation parentInvocation)
+class _FakeFuture_30<T1> extends _i1.SmartFake implements _i6.Future<T1> {
+  _FakeFuture_30(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeSize_30 extends _i1.SmartFake implements _i5.Size {
-  _FakeSize_30(Object parent, Invocation parentInvocation)
+class _FakeSize_31 extends _i1.SmartFake implements _i5.Size {
+  _FakeSize_31(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeRect_31 extends _i1.SmartFake implements _i5.Rect {
-  _FakeRect_31(Object parent, Invocation parentInvocation)
+class _FakeRect_32 extends _i1.SmartFake implements _i5.Rect {
+  _FakeRect_32(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFocusAttachment_32 extends _i1.SmartFake
+class _FakeFocusAttachment_33 extends _i1.SmartFake
     implements _i3.FocusAttachment {
-  _FakeFocusAttachment_32(Object parent, Invocation parentInvocation)
+  _FakeFocusAttachment_33(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeDiagnosticsNode_33 extends _i1.SmartFake
+class _FakeDiagnosticsNode_34 extends _i1.SmartFake
     implements _i3.DiagnosticsNode {
-  _FakeDiagnosticsNode_33(Object parent, Invocation parentInvocation)
+  _FakeDiagnosticsNode_34(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 
   @override
@@ -619,6 +624,15 @@ class MockTrinaGridStateManager extends _i1.Mock
             returnValueForMissingStub: <int>[],
           )
           as List<int>);
+
+  @override
+  List<_i2.TrinaColumn> get sortedColumns =>
+      (super.noSuchMethod(
+            Invocation.getter(#sortedColumns),
+            returnValue: <_i2.TrinaColumn>[],
+            returnValueForMissingStub: <_i2.TrinaColumn>[],
+          )
+          as List<_i2.TrinaColumn>);
 
   @override
   bool get isDraggingRow =>
@@ -1137,6 +1151,21 @@ class MockTrinaGridStateManager extends _i1.Mock
           as _i5.TextDirection);
 
   @override
+  _i3.TextScaler get textScaler =>
+      (super.noSuchMethod(
+            Invocation.getter(#textScaler),
+            returnValue: _FakeTextScaler_13(
+              this,
+              Invocation.getter(#textScaler),
+            ),
+            returnValueForMissingStub: _FakeTextScaler_13(
+              this,
+              Invocation.getter(#textScaler),
+            ),
+          )
+          as _i3.TextScaler);
+
+  @override
   bool get isLTR =>
       (super.noSuchMethod(
             Invocation.getter(#isLTR),
@@ -1401,11 +1430,11 @@ class MockTrinaGridStateManager extends _i1.Mock
   _i5.Offset get directionalScrollEdgeOffset =>
       (super.noSuchMethod(
             Invocation.getter(#directionalScrollEdgeOffset),
-            returnValue: _FakeOffset_13(
+            returnValue: _FakeOffset_14(
               this,
               Invocation.getter(#directionalScrollEdgeOffset),
             ),
-            returnValueForMissingStub: _FakeOffset_13(
+            returnValueForMissingStub: _FakeOffset_14(
               this,
               Invocation.getter(#directionalScrollEdgeOffset),
             ),
@@ -1530,11 +1559,11 @@ class MockTrinaGridStateManager extends _i1.Mock
   _i2.TrinaChangeNotifierFilter<T> resolveNotifierFilter<T>() =>
       (super.noSuchMethod(
             Invocation.method(#resolveNotifierFilter, []),
-            returnValue: _FakeTrinaChangeNotifierFilter_14<T>(
+            returnValue: _FakeTrinaChangeNotifierFilter_15<T>(
               this,
               Invocation.method(#resolveNotifierFilter, []),
             ),
-            returnValueForMissingStub: _FakeTrinaChangeNotifierFilter_14<T>(
+            returnValueForMissingStub: _FakeTrinaChangeNotifierFilter_15<T>(
               this,
               Invocation.method(#resolveNotifierFilter, []),
             ),
@@ -1566,6 +1595,18 @@ class MockTrinaGridStateManager extends _i1.Mock
           as bool);
 
   @override
+  void notifyResizingListeners() => super.noSuchMethod(
+    Invocation.method(#notifyResizingListeners, []),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  void dispose() => super.noSuchMethod(
+    Invocation.method(#dispose, []),
+    returnValueForMissingStub: null,
+  );
+
+  @override
   void setChangeTracking(bool? enable, {bool? notify = true}) =>
       super.noSuchMethod(
         Invocation.method(#setChangeTracking, [enable], {#notify: notify}),
@@ -1585,12 +1626,6 @@ class MockTrinaGridStateManager extends _i1.Mock
         Invocation.method(#revertChanges, [], {#cell: cell, #notify: notify}),
         returnValueForMissingStub: null,
       );
-
-  @override
-  void dispose() => super.noSuchMethod(
-    Invocation.method(#dispose, []),
-    returnValueForMissingStub: null,
-  );
 
   @override
   void notifyListeners([bool? notify = true, int? notifier]) =>
@@ -1834,14 +1869,14 @@ class MockTrinaGridStateManager extends _i1.Mock
               #columns: columns,
               #maxWidth: maxWidth,
             }),
-            returnValue: _FakeTrinaAutoSize_15<dynamic>(
+            returnValue: _FakeTrinaAutoSize_16<dynamic>(
               this,
               Invocation.method(#getColumnsAutoSizeHelper, [], {
                 #columns: columns,
                 #maxWidth: maxWidth,
               }),
             ),
-            returnValueForMissingStub: _FakeTrinaAutoSize_15<dynamic>(
+            returnValueForMissingStub: _FakeTrinaAutoSize_16<dynamic>(
               this,
               Invocation.method(#getColumnsAutoSizeHelper, [], {
                 #columns: columns,
@@ -1863,7 +1898,7 @@ class MockTrinaGridStateManager extends _i1.Mock
               #column: column,
               #offset: offset,
             }),
-            returnValue: _FakeTrinaResize_16<dynamic>(
+            returnValue: _FakeTrinaResize_17<dynamic>(
               this,
               Invocation.method(#getColumnsResizeHelper, [], {
                 #columns: columns,
@@ -1871,7 +1906,7 @@ class MockTrinaGridStateManager extends _i1.Mock
                 #offset: offset,
               }),
             ),
-            returnValueForMissingStub: _FakeTrinaResize_16<dynamic>(
+            returnValueForMissingStub: _FakeTrinaResize_17<dynamic>(
               this,
               Invocation.method(#getColumnsResizeHelper, [], {
                 #columns: columns,
@@ -1927,6 +1962,13 @@ class MockTrinaGridStateManager extends _i1.Mock
   );
 
   @override
+  void setDragColumn(_i2.TrinaColumn? column, {bool? notify = true}) =>
+      super.noSuchMethod(
+        Invocation.method(#setDragColumn, [column], {#notify: notify}),
+        returnValueForMissingStub: null,
+      );
+
+  @override
   void moveColumn({
     required _i2.TrinaColumn? column,
     required _i2.TrinaColumn? targetColumn,
@@ -1975,9 +2017,13 @@ class MockTrinaGridStateManager extends _i1.Mock
     bool? notify = true,
     bool? append = false,
   }) => super.noSuchMethod(
-        Invocation.method(#sortAscending, [column], {#notify: notify, #append: append}),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(
+      #sortAscending,
+      [column],
+      {#notify: notify, #append: append},
+    ),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void sortDescending(
@@ -1985,9 +2031,13 @@ class MockTrinaGridStateManager extends _i1.Mock
     bool? notify = true,
     bool? append = false,
   }) => super.noSuchMethod(
-        Invocation.method(#sortDescending, [column], {#notify: notify, #append: append}),
-        returnValueForMissingStub: null,
-      );
+    Invocation.method(
+      #sortDescending,
+      [column],
+      {#notify: notify, #append: append},
+    ),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void sortBySortIdx(_i2.TrinaColumn? column, {bool? notify = true}) =>
@@ -1998,16 +2048,9 @@ class MockTrinaGridStateManager extends _i1.Mock
 
   @override
   void clearSorting({bool? notify = true}) => super.noSuchMethod(
-        Invocation.method(#clearSorting, [], {#notify: notify}),
-        returnValueForMissingStub: null,
-      );
-
-  @override
-  List<_i2.TrinaColumn> get sortedColumns => (super.noSuchMethod(
-        Invocation.getter(#sortedColumns),
-        returnValue: <_i2.TrinaColumn>[],
-        returnValueForMissingStub: <_i2.TrinaColumn>[],
-      ) as List<_i2.TrinaColumn>);
+    Invocation.method(#clearSorting, [], {#notify: notify}),
+    returnValueForMissingStub: null,
+  );
 
   @override
   void showSetColumnsPopup(_i3.BuildContext? context) => super.noSuchMethod(
@@ -2401,11 +2444,11 @@ class MockTrinaGridStateManager extends _i1.Mock
   ) =>
       (super.noSuchMethod(
             Invocation.method(#cellPositionToMove, [cellPosition, direction]),
-            returnValue: _FakeTrinaGridCellPosition_17(
+            returnValue: _FakeTrinaGridCellPosition_18(
               this,
               Invocation.method(#cellPositionToMove, [cellPosition, direction]),
             ),
-            returnValueForMissingStub: _FakeTrinaGridCellPosition_17(
+            returnValueForMissingStub: _FakeTrinaGridCellPosition_18(
               this,
               Invocation.method(#cellPositionToMove, [cellPosition, direction]),
             ),
@@ -2583,12 +2626,6 @@ class MockTrinaGridStateManager extends _i1.Mock
           as bool);
 
   @override
-  void notifyResizingListeners() => super.noSuchMethod(
-    Invocation.method(#notifyResizingListeners, []),
-    returnValueForMissingStub: null,
-  );
-
-  @override
   void notifyChangedShowFrozenColumn() => super.noSuchMethod(
     Invocation.method(#notifyChangedShowFrozenColumn, []),
     returnValueForMissingStub: null,
@@ -2597,6 +2634,12 @@ class MockTrinaGridStateManager extends _i1.Mock
   @override
   void setTextDirection(_i5.TextDirection? textDirection) => super.noSuchMethod(
     Invocation.method(#setTextDirection, [textDirection]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  void setTextScaler(_i3.TextScaler? textScaler) => super.noSuchMethod(
+    Invocation.method(#setTextScaler, [textScaler]),
     returnValueForMissingStub: null,
   );
 
@@ -2761,11 +2804,11 @@ class MockTrinaGridStateManager extends _i1.Mock
   _i2.TrinaRow<dynamic> getNewRow() =>
       (super.noSuchMethod(
             Invocation.method(#getNewRow, []),
-            returnValue: _FakeTrinaRow_18<dynamic>(
+            returnValue: _FakeTrinaRow_19<dynamic>(
               this,
               Invocation.method(#getNewRow, []),
             ),
-            returnValueForMissingStub: _FakeTrinaRow_18<dynamic>(
+            returnValueForMissingStub: _FakeTrinaRow_19<dynamic>(
               this,
               Invocation.method(#getNewRow, []),
             ),
@@ -2907,11 +2950,11 @@ class MockTrinaGridStateManager extends _i1.Mock
   _i5.Offset toDirectionalOffset(_i5.Offset? offset) =>
       (super.noSuchMethod(
             Invocation.method(#toDirectionalOffset, [offset]),
-            returnValue: _FakeOffset_13(
+            returnValue: _FakeOffset_14(
               this,
               Invocation.method(#toDirectionalOffset, [offset]),
             ),
-            returnValueForMissingStub: _FakeOffset_13(
+            returnValueForMissingStub: _FakeOffset_14(
               this,
               Invocation.method(#toDirectionalOffset, [offset]),
             ),
@@ -3238,11 +3281,11 @@ class MockTrinaGridEventManager extends _i1.Mock
   _i2.TrinaGridStateManager get stateManager =>
       (super.noSuchMethod(
             Invocation.getter(#stateManager),
-            returnValue: _FakeTrinaGridStateManager_19(
+            returnValue: _FakeTrinaGridStateManager_20(
               this,
               Invocation.getter(#stateManager),
             ),
-            returnValueForMissingStub: _FakeTrinaGridStateManager_19(
+            returnValueForMissingStub: _FakeTrinaGridStateManager_20(
               this,
               Invocation.getter(#stateManager),
             ),
@@ -3269,11 +3312,11 @@ class MockTrinaGridEventManager extends _i1.Mock
   _i6.StreamSubscription<dynamic> get subscription =>
       (super.noSuchMethod(
             Invocation.getter(#subscription),
-            returnValue: _FakeStreamSubscription_20<dynamic>(
+            returnValue: _FakeStreamSubscription_21<dynamic>(
               this,
               Invocation.getter(#subscription),
             ),
-            returnValueForMissingStub: _FakeStreamSubscription_20<dynamic>(
+            returnValueForMissingStub: _FakeStreamSubscription_21<dynamic>(
               this,
               Invocation.getter(#subscription),
             ),
@@ -3304,12 +3347,12 @@ class MockTrinaGridEventManager extends _i1.Mock
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listener, [onData]),
-            returnValue: _FakeStreamSubscription_20<_i2.TrinaGridEvent>(
+            returnValue: _FakeStreamSubscription_21<_i2.TrinaGridEvent>(
               this,
               Invocation.method(#listener, [onData]),
             ),
             returnValueForMissingStub:
-                _FakeStreamSubscription_20<_i2.TrinaGridEvent>(
+                _FakeStreamSubscription_21<_i2.TrinaGridEvent>(
                   this,
                   Invocation.method(#listener, [onData]),
                 ),
@@ -3429,13 +3472,13 @@ class MockLinkedScrollControllerGroup extends _i1.Mock
             Invocation.method(#addAndGet, [], {
               #initialScrollOffset: initialScrollOffset,
             }),
-            returnValue: _FakeScrollController_21(
+            returnValue: _FakeScrollController_22(
               this,
               Invocation.method(#addAndGet, [], {
                 #initialScrollOffset: initialScrollOffset,
               }),
             ),
-            returnValueForMissingStub: _FakeScrollController_21(
+            returnValueForMissingStub: _FakeScrollController_22(
               this,
               Invocation.method(#addAndGet, [], {
                 #initialScrollOffset: initialScrollOffset,
@@ -3544,11 +3587,11 @@ class MockScrollController extends _i1.Mock implements _i3.ScrollController {
   _i3.ScrollPosition get position =>
       (super.noSuchMethod(
             Invocation.getter(#position),
-            returnValue: _FakeScrollPosition_22(
+            returnValue: _FakeScrollPosition_23(
               this,
               Invocation.getter(#position),
             ),
-            returnValueForMissingStub: _FakeScrollPosition_22(
+            returnValueForMissingStub: _FakeScrollPosition_23(
               this,
               Invocation.getter(#position),
             ),
@@ -3626,7 +3669,7 @@ class MockScrollController extends _i1.Mock implements _i3.ScrollController {
               context,
               oldPosition,
             ]),
-            returnValue: _FakeScrollPosition_22(
+            returnValue: _FakeScrollPosition_23(
               this,
               Invocation.method(#createScrollPosition, [
                 physics,
@@ -3634,7 +3677,7 @@ class MockScrollController extends _i1.Mock implements _i3.ScrollController {
                 oldPosition,
               ]),
             ),
-            returnValueForMissingStub: _FakeScrollPosition_22(
+            returnValueForMissingStub: _FakeScrollPosition_23(
               this,
               Invocation.method(#createScrollPosition, [
                 physics,
@@ -3678,11 +3721,11 @@ class MockScrollPosition extends _i1.Mock implements _i3.ScrollPosition {
   _i3.ScrollPhysics get physics =>
       (super.noSuchMethod(
             Invocation.getter(#physics),
-            returnValue: _FakeScrollPhysics_23(
+            returnValue: _FakeScrollPhysics_24(
               this,
               Invocation.getter(#physics),
             ),
-            returnValueForMissingStub: _FakeScrollPhysics_23(
+            returnValueForMissingStub: _FakeScrollPhysics_24(
               this,
               Invocation.getter(#physics),
             ),
@@ -3693,11 +3736,11 @@ class MockScrollPosition extends _i1.Mock implements _i3.ScrollPosition {
   _i3.ScrollContext get context =>
       (super.noSuchMethod(
             Invocation.getter(#context),
-            returnValue: _FakeScrollContext_24(
+            returnValue: _FakeScrollContext_25(
               this,
               Invocation.getter(#context),
             ),
-            returnValueForMissingStub: _FakeScrollContext_24(
+            returnValueForMissingStub: _FakeScrollContext_25(
               this,
               Invocation.getter(#context),
             ),
@@ -3807,11 +3850,11 @@ class MockScrollPosition extends _i1.Mock implements _i3.ScrollPosition {
   _i3.ValueNotifier<bool> get isScrollingNotifier =>
       (super.noSuchMethod(
             Invocation.getter(#isScrollingNotifier),
-            returnValue: _FakeValueNotifier_25<bool>(
+            returnValue: _FakeValueNotifier_26<bool>(
               this,
               Invocation.getter(#isScrollingNotifier),
             ),
-            returnValueForMissingStub: _FakeValueNotifier_25<bool>(
+            returnValueForMissingStub: _FakeValueNotifier_26<bool>(
               this,
               Invocation.getter(#isScrollingNotifier),
             ),
@@ -4117,11 +4160,11 @@ class MockScrollPosition extends _i1.Mock implements _i3.ScrollPosition {
   _i3.ScrollHoldController hold(_i5.VoidCallback? holdCancelCallback) =>
       (super.noSuchMethod(
             Invocation.method(#hold, [holdCancelCallback]),
-            returnValue: _FakeScrollHoldController_26(
+            returnValue: _FakeScrollHoldController_27(
               this,
               Invocation.method(#hold, [holdCancelCallback]),
             ),
-            returnValueForMissingStub: _FakeScrollHoldController_26(
+            returnValueForMissingStub: _FakeScrollHoldController_27(
               this,
               Invocation.method(#hold, [holdCancelCallback]),
             ),
@@ -4135,11 +4178,11 @@ class MockScrollPosition extends _i1.Mock implements _i3.ScrollPosition {
   ) =>
       (super.noSuchMethod(
             Invocation.method(#drag, [details, dragCancelCallback]),
-            returnValue: _FakeDrag_27(
+            returnValue: _FakeDrag_28(
               this,
               Invocation.method(#drag, [details, dragCancelCallback]),
             ),
-            returnValueForMissingStub: _FakeDrag_27(
+            returnValueForMissingStub: _FakeDrag_28(
               this,
               Invocation.method(#drag, [details, dragCancelCallback]),
             ),
@@ -4246,7 +4289,7 @@ class MockScrollPosition extends _i1.Mock implements _i3.ScrollPosition {
               #axisDirection: axisDirection,
               #devicePixelRatio: devicePixelRatio,
             }),
-            returnValue: _FakeScrollMetrics_28(
+            returnValue: _FakeScrollMetrics_29(
               this,
               Invocation.method(#copyWith, [], {
                 #minScrollExtent: minScrollExtent,
@@ -4257,7 +4300,7 @@ class MockScrollPosition extends _i1.Mock implements _i3.ScrollPosition {
                 #devicePixelRatio: devicePixelRatio,
               }),
             ),
-            returnValueForMissingStub: _FakeScrollMetrics_28(
+            returnValueForMissingStub: _FakeScrollMetrics_29(
               this,
               Invocation.method(#copyWith, [], {
                 #minScrollExtent: minScrollExtent,
@@ -4337,7 +4380,7 @@ class MockStreamSubscription<T> extends _i1.Mock
                   ),
                   (E v) => _i6.Future<E>.value(v),
                 ) ??
-                _FakeFuture_29<E>(
+                _FakeFuture_30<E>(
                   this,
                   Invocation.method(#asFuture, [futureValue]),
                 ),
@@ -4349,7 +4392,7 @@ class MockStreamSubscription<T> extends _i1.Mock
                   ),
                   (E v) => _i6.Future<E>.value(v),
                 ) ??
-                _FakeFuture_29<E>(
+                _FakeFuture_30<E>(
                   this,
                   Invocation.method(#asFuture, [futureValue]),
                 ),
@@ -4473,8 +4516,8 @@ class MockFocusNode extends _i1.Mock implements _i3.FocusNode {
   _i5.Size get size =>
       (super.noSuchMethod(
             Invocation.getter(#size),
-            returnValue: _FakeSize_30(this, Invocation.getter(#size)),
-            returnValueForMissingStub: _FakeSize_30(
+            returnValue: _FakeSize_31(this, Invocation.getter(#size)),
+            returnValueForMissingStub: _FakeSize_31(
               this,
               Invocation.getter(#size),
             ),
@@ -4485,8 +4528,8 @@ class MockFocusNode extends _i1.Mock implements _i3.FocusNode {
   _i5.Offset get offset =>
       (super.noSuchMethod(
             Invocation.getter(#offset),
-            returnValue: _FakeOffset_13(this, Invocation.getter(#offset)),
-            returnValueForMissingStub: _FakeOffset_13(
+            returnValue: _FakeOffset_14(this, Invocation.getter(#offset)),
+            returnValueForMissingStub: _FakeOffset_14(
               this,
               Invocation.getter(#offset),
             ),
@@ -4497,8 +4540,8 @@ class MockFocusNode extends _i1.Mock implements _i3.FocusNode {
   _i5.Rect get rect =>
       (super.noSuchMethod(
             Invocation.getter(#rect),
-            returnValue: _FakeRect_31(this, Invocation.getter(#rect)),
-            returnValueForMissingStub: _FakeRect_31(
+            returnValue: _FakeRect_32(this, Invocation.getter(#rect)),
+            returnValueForMissingStub: _FakeRect_32(
               this,
               Invocation.getter(#rect),
             ),
@@ -4585,7 +4628,7 @@ class MockFocusNode extends _i1.Mock implements _i3.FocusNode {
               [context],
               {#onKeyEvent: onKeyEvent, #onKey: onKey},
             ),
-            returnValue: _FakeFocusAttachment_32(
+            returnValue: _FakeFocusAttachment_33(
               this,
               Invocation.method(
                 #attach,
@@ -4593,7 +4636,7 @@ class MockFocusNode extends _i1.Mock implements _i3.FocusNode {
                 {#onKeyEvent: onKeyEvent, #onKey: onKey},
               ),
             ),
-            returnValueForMissingStub: _FakeFocusAttachment_32(
+            returnValueForMissingStub: _FakeFocusAttachment_33(
               this,
               Invocation.method(
                 #attach,
@@ -4750,14 +4793,14 @@ class MockFocusNode extends _i1.Mock implements _i3.FocusNode {
               #name: name,
               #style: style,
             }),
-            returnValue: _FakeDiagnosticsNode_33(
+            returnValue: _FakeDiagnosticsNode_34(
               this,
               Invocation.method(#toDiagnosticsNode, [], {
                 #name: name,
                 #style: style,
               }),
             ),
-            returnValueForMissingStub: _FakeDiagnosticsNode_33(
+            returnValueForMissingStub: _FakeDiagnosticsNode_34(
               this,
               Invocation.method(#toDiagnosticsNode, [], {
                 #name: name,
