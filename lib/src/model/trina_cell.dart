@@ -187,6 +187,7 @@ class TrinaCell {
     if (_isTracking) {
       // Only revert if a change was being tracked
       _value = _oldValue;
+      _valueForSorting = null;
       _oldValue = null;
       _isTracking = false;
     }
@@ -197,6 +198,7 @@ class TrinaCell {
       return;
     }
     _value = changed;
+    _valueForSorting = null;
   }
 
   /// Helper method to store the old value when change tracking is enabled
